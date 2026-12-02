@@ -31,7 +31,7 @@ It is **not a robot lawyer**. It does not file documents, correspond with client
 ```bash
 # 1. Clone the repo
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 
 # 2. Create virtual environment
 python3 -m venv .venv
@@ -53,7 +53,7 @@ See [MAC_INSTALL.md](MAC_INSTALL.md) for detailed macOS instructions including H
 
 ```powershell
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 python -m venv .venv
 .venv\Scripts\activate
 pip install -e .
@@ -67,7 +67,7 @@ See [WINDOWS_INSTALL.md](WINDOWS_INSTALL.md) for detailed Windows instructions.
 
 ```bash
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 aibrain-uk init

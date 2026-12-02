@@ -22,7 +22,7 @@ git --version
 
 ```powershell
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 ```
 
 ### 3. Create Virtual Environment

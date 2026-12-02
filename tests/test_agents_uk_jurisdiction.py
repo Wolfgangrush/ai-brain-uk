@@ -57,6 +57,16 @@ class TestDeadlineUK:
         assert r.get("deadline")
         assert r.get("days_remaining") is not None
 
+    def test_deadline_exact_anniversary_across_leap_years(self):
+        r = deadline_agent.handle("breach of contract on 12 January 2020")
+        assert r["deadline"] == "2026-01-12"
+
+    def test_deadline_leap_day_start_date(self):
+        r_non_leap = deadline_agent.handle("breach of contract on 29 February 2020")
+        assert r_non_leap["deadline"] == "2026-02-28"
+        r_leap = deadline_agent.handle("recovery of land on 29 February 2020")
+        assert r_leap["deadline"] == "2032-02-29"
+
     def test_shape_keys(self):
         r = deadline_agent.handle("contract claim")
         for k in ("agent", "category", "article", "period"):

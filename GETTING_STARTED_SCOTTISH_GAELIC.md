@@ -23,7 +23,7 @@
 
 ```bash
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
@@ -37,7 +37,7 @@ Faic [MAC_INSTALL.md](MAC_INSTALL.md) airson stiùireadh mionaideach.
 
 ```powershell
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 python -m venv .venv
 .venv\Scripts\activate
 pip install -e .
@@ -50,7 +50,7 @@ Faic [WINDOWS_INSTALL.md](WINDOWS_INSTALL.md).
 
 ```bash
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 aibrain-uk init

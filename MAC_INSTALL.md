@@ -25,7 +25,7 @@ python3 --version  # expect 3.9 or higher
 
 ```bash
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 ```
 
 ### 3. Create Virtual Environment

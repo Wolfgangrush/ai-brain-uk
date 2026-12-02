@@ -158,6 +158,8 @@ _CLOUD_PROVIDER_SPECS = {
     },
 }
 
+_CLOUD_PROVIDER_SPECS["google"] = _CLOUD_PROVIDER_SPECS["gemini"]
+
 
 class LLMError(Exception):
     """Raised on any LLM transport failure or unexpected response shape."""
@@ -223,7 +225,7 @@ def _read_provider_config():
     except Exception:
         return "", "", ""
     return (
-        str(file_cfg.get("ai_provider") or "").strip().lower(),
+        str(file_cfg.get("ai_provider") or file_cfg.get("llm_provider") or "").strip().lower(),
         str(file_cfg.get("ollama_host") or "").strip(),
         str(file_cfg.get("ollama_model") or "").strip(),
     )

@@ -206,3 +206,31 @@ def test_no_provider_silently_defaults_to_a_mismatched_model(monkeypatch):
 
     model = sent["body"].get("model", "")
     assert "glm" not in model.lower(), f"anthropic provider sent model={model!r}"
+
+
+def test_read_provider_config_accepts_llm_provider_key(monkeypatch):
+    class _FakeCfg:
+        _file_config = {"llm_provider": "openai"}
+
+    monkeypatch.setattr("aibrain_uk.config.BrainConfig", lambda: _FakeCfg())
+    provider, _, _ = llm._read_provider_config()
+    assert provider == "openai"
+
+
+def test_google_provider_aliases_gemini(monkeypatch):
+    _clear_keys(monkeypatch)
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-google-key")
+    _select(monkeypatch, "google")
+
+    sent = {}
+
+    def _fake_urlopen(req, timeout=None):
+        sent["url"] = req.full_url
+        return _FakeResp(_reply_body("gemini"))
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", _fake_urlopen)
+    out = llm.complete("sys", "hello", max_tokens=16, timeout=5)
+
+    assert "generativelanguage.googleapis.com" in sent["url"]
+    assert ":generateContent" in sent["url"]
+    assert "ok" in out

@@ -1,4 +1,8 @@
+import ast
+import inspect
+
 from aibrain_uk.core.ontology import CalendarEvent
+from aibrain_uk.mcp_tools import calendar_sync
 from aibrain_uk.mcp_tools.calendar_sync import generate_ics
 
 
@@ -62,3 +66,46 @@ class TestCalendarSync:
         ics = generate_ics(event)
         assert "BEGIN:VCALENDAR" in ics
         assert "SUMMARY:Quick check-in" in ics
+
+    def test_bst_offset_converted_to_utc(self):
+        event = CalendarEvent(
+            event_id="evt-bst-utc@aibrain-uk",
+            summary_alias="BST_UTC hearing",
+            start_iso="2026-07-15T10:00:00+01:00",
+            end_iso="2026-07-15T13:00:00+01:00",
+        )
+        ics = generate_ics(event)
+        assert "DTSTART:20260715T090000Z" in ics
+        assert "DTEND:20260715T120000Z" in ics
+
+    def test_offset_date_rollover_converted_to_utc(self):
+        event = CalendarEvent(
+            event_id="evt-rollover@aibrain-uk",
+            summary_alias="Rollover check",
+            start_iso="2026-07-15T00:30:00+01:00",
+            end_iso="2026-07-15T23:30:00-02:00",
+        )
+        ics = generate_ics(event)
+        assert "DTSTART:20260714T233000Z" in ics
+        assert "DTEND:20260716T013000Z" in ics
+
+    def test_z_suffix_and_python39_compatible_utc_import(self):
+        event = CalendarEvent(
+            event_id="evt-z@aibrain-uk",
+            summary_alias="UTC Z check",
+            start_iso="2026-07-15T10:00:00Z",
+            end_iso="2026-07-15T11:00:00Z",
+        )
+        ics = generate_ics(event)
+        assert "DTSTART:20260715T100000Z" in ics
+        assert "DTEND:20260715T110000Z" in ics
+
+        tree = ast.parse(inspect.getsource(calendar_sync))
+        dt_imports = [
+            alias.name
+            for node in ast.walk(tree)
+            if isinstance(node, ast.ImportFrom) and node.module == "datetime"
+            for alias in node.names
+        ]
+        assert "UTC" not in dt_imports
+        assert "timezone" in dt_imports

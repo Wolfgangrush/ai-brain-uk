@@ -32,6 +32,7 @@ dependencies = [
     "chromadb>=0.4.0",
     "pyyaml>=6.0",
     "icalendar>=5.0",
+    "pypandoc>=1.11",
 ]
 
 [project.urls]

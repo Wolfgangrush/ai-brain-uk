@@ -1,7 +1,7 @@
 """UK Limitation Act 1980 deadline classifier (England & Wales). Pure stdlib."""
 
 import re
-from datetime import date, timedelta
+from datetime import date
 
 _MONTHS = {
     "january": 1,
@@ -114,13 +114,20 @@ def _classify(text):
     return ("General / residuary", 6, "s 5 Limitation Act 1980")
 
 
+def _add_calendar_years(start_date: date, years: int) -> date:
+    """Add calendar years to start_date, clamping 29 Feb to 28 Feb in non-leap years."""
+    try:
+        return start_date.replace(year=start_date.year + years)
+    except ValueError:
+        return date(start_date.year + years, 2, 28)
+
+
 def handle(payload: str) -> dict:
     text = payload or ""
     category, years, article = _classify(text)
     start_date = _find_date(text)
-    period_days = years * 365
     if start_date is not None:
-        deadline = start_date + timedelta(days=period_days)
+        deadline = _add_calendar_years(start_date, years)
         days_remaining = (deadline - date.today()).days
         start_iso = start_date.isoformat()
         deadline_iso = deadline.isoformat()

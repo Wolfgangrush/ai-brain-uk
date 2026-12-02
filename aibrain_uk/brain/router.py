@@ -24,10 +24,10 @@ _ROUTE_MAP: dict[Intent, str] = {
     Intent.COMPLIANCE_FLAG: "compliance_agent",
     Intent.CALENDAR_QUERY: "calendar_agent",
     Intent.CALENDAR_ADD: "calendar_agent",
-    Intent.RISK_ASSESSMENT: "matter_agent",
-    Intent.TRANSPARENCY_GATE: "matter_agent",
-    Intent.DIRECT_ACCESS_CHECK: "matter_agent",
-    Intent.AUDIT_QUERY: "matter_agent",
+    Intent.RISK_ASSESSMENT: "risk_agent",
+    Intent.TRANSPARENCY_GATE: "transparency_agent",
+    Intent.DIRECT_ACCESS_CHECK: "direct_access_agent",
+    Intent.AUDIT_QUERY: "audit_agent",
     Intent.UNKNOWN: "matter_agent",
 }
 

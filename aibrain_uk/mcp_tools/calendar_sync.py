@@ -6,7 +6,7 @@ ADR-002 pattern: ICS feed primary, no Google API.
 PROVENANCE: CITED:_RESEARCH_SUMMARY.md (ADR-002)
 """
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from aibrain_uk.core.ontology import CalendarEvent
 
@@ -16,7 +16,7 @@ def generate_ics(event: CalendarEvent) -> str:
 
     Handles BST (UTC+1) for summer dates and GMT (UTC+0) for winter dates.
     """
-    dtstamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    dtstamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
     start = _format_ics_datetime(event.start_iso)
     end = _format_ics_datetime(event.end_iso)
@@ -54,15 +54,11 @@ def generate_ics(event: CalendarEvent) -> str:
 def _format_ics_datetime(iso_str: str) -> str:
     """Convert ISO datetime string to ICS format (UTC Z-terminated)."""
     s = iso_str.strip()
-    if s.endswith("Z"):
-        return s.replace("-", "").replace(":", "")[:-1] + "Z"
-    # Strip timezone offset
-    if "+" in s:
-        s = s.split("+")[0]
-    elif s.rfind("-") > 12:
-        # Only strip the last -NN:NN tz offset, not date hyphens
-        parts = s.rsplit("-", 1)
-        if len(parts) == 2 and ":" in parts[1]:
-            s = parts[0]
-    s = s.replace("-", "").replace(":", "")
-    return s + "Z"
+    if s.endswith(("Z", "z")):
+        s = s[:-1] + "+00:00"
+    dt = datetime.fromisoformat(s)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    else:
+        dt = dt.astimezone(timezone.utc)
+    return dt.strftime("%Y%m%dT%H%M%SZ")

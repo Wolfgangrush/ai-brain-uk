@@ -1,6 +1,6 @@
 from aibrain_uk.brain.intents import Intent
 from aibrain_uk.brain.classifier import classify
-from aibrain_uk.brain.router import route
+from aibrain_uk.brain.router import route, think
 
 
 class TestClassifier:
@@ -56,3 +56,50 @@ class TestRouter:
 
     def test_routes_unknown_to_matter_agent(self):
         assert route(Intent.UNKNOWN) == "matter_agent"
+
+    def test_routes_governance_intents_to_dedicated_handlers(self):
+        assert route(Intent.RISK_ASSESSMENT) != "matter_agent"
+        assert route(Intent.TRANSPARENCY_GATE) != "matter_agent"
+        assert route(Intent.DIRECT_ACCESS_CHECK) != "matter_agent"
+        assert route(Intent.AUDIT_QUERY) != "matter_agent"
+
+
+class TestGovernanceRouting:
+    def test_risk_assessment_invokes_core_matrix(self, monkeypatch, tmp_path):
+        monkeypatch.setenv("HOME", str(tmp_path))
+        monkeypatch.setenv("USERPROFILE", str(tmp_path))
+        monkeypatch.setattr("aibrain_uk.brain.specialists.answer", lambda *a, **k: None)
+
+        resp = think("run a risk assessment on this matter")
+        assert resp["ok"] is True
+        assert resp["intent"] == "risk_assessment"
+        assert resp["result"]["overall_risk"] in ("low", "medium", "high")
+
+    def test_transparency_gate_invokes_core_gate(self, monkeypatch):
+        monkeypatch.setattr("aibrain_uk.brain.specialists.answer", lambda *a, **k: None)
+
+        resp = think("transparency check before client disclosure")
+        assert resp["ok"] is True
+        assert resp["intent"] == "transparency_gate"
+        assert resp["result"]["rule"] == "rC19"
+        assert "rC19" in resp["result"]["prompt"]
+
+    def test_direct_access_check_invokes_core_gate(self, monkeypatch):
+        monkeypatch.setattr("aibrain_uk.brain.specialists.answer", lambda *a, **k: None)
+
+        resp = think("public access lay client check for M-001")
+        assert resp["ok"] is True
+        assert resp["intent"] == "direct_access_check"
+        assert resp["result"]["rule"] == "rC123"
+        assert "rC123" in resp["result"]["prompt"]
+
+    def test_audit_query_invokes_core_audit_log(self, monkeypatch, tmp_path):
+        monkeypatch.setenv("HOME", str(tmp_path))
+        monkeypatch.setenv("USERPROFILE", str(tmp_path))
+        monkeypatch.setattr("aibrain_uk.brain.specialists.answer", lambda *a, **k: None)
+
+        resp = think("show audit log entries")
+        assert resp["ok"] is True
+        assert resp["intent"] == "audit_query"
+        assert resp["result"]["rule"] == "rC87.2"
+        assert isinstance(resp["result"]["entries"], list)

@@ -23,7 +23,7 @@ Mae AI Brain UK yn system weithredu ymarferol leol-gyntaf ar gyfer unig gyfreith
 
 ```bash
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
@@ -37,7 +37,7 @@ Gweler [MAC_INSTALL.md](MAC_INSTALL.md) am gyfarwyddiadau manwl.
 
 ```powershell
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 python -m venv .venv
 .venv\Scripts\activate
 pip install -e .
@@ -50,7 +50,7 @@ Gweler [WINDOWS_INSTALL.md](WINDOWS_INSTALL.md).
 
 ```bash
 git clone https://github.com/Wolfgangrush/ai-brain-uk.git
-cd ai-law-firm-uk
+cd ai-brain-uk
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 aibrain-uk init
